@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Welcome to Vecta Corp.</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/skeleton.css">
+  <link rel="stylesheet" href="css/layout.css">
+
+  <!--[if lt IE 9]>
+    <script src="http://html5shim.googlecode.com/svn/trunk/html5.js"></script>
+  <![endif]-->
+
+  <script src="//code.jquery.com/jquery-1.11.0.min.js"></script>
+  <script src="js/jquery.mobilemenu.js"></script>
+
+  <!-- jQuery UI -->
+  <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+
+  <script>
+    $(function () {
+      // mobile
+      $('#responsive-menu').mobileMenu();
+
+      // tooltips (General requirement)
+      $('#responsive-menu a').tooltip({
+        items: "a",
+        content: function () {
+          var t = $(this).text().trim();
+          var map = {
+            "Home": "Start here for our latest highlights.",
+            "About Us": "Meet our history, mission, and leadership.",
+            "Solutions": "Explore vProspect, vConvert, and vRetain.",
+            "Support": "Docs, tips, and help resources.",
+            "Contact Us": "Reach sales or get in touch with our team."
+          };
+          return map[t] || ("Go to " + t);
+        }
+      });
+
+      // jQuery UI form widgets
+      $('input[type=radio], input[type=checkbox]').checkboxradio();
+      $('select').selectmenu();
+      $('input[type=submit], button[type=submit]').button();
+    });
+  </script>
+</head>
+<body>
+  <main class="container">
+    <figure class="three columns">
+      <img src="images/logo.gif" class="scale-with-grid" alt="">
+    </figure>
+
+    <nav class="thirteen columns">
+      <ul id="responsive-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="aboutus.html">About Us</a></li>
+        <li><a href="solutions.html">Solutions</a></li>
+        <li><a href="support.html">Support</a></li>
+        <li><a href="contactus.html">Contact Us</a></li>
+      </ul>
+    </nav>
+
+    <header class="sixteen columns">
+      <img src="images/header.gif" class="scale-with-grid" alt="">
+    </header>
+
+    <section id="welcome" class="eleven columns">
+      <h4>Contact Us</h4>
+
+      <!-- Your existing form fields go here; the UI enhancements apply automatically -->
+      <form action="#" method="post">
+        <p>
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" required>
+        </p>
+
+        <fieldset>
+          <legend>Contact Reason</legend>
+          <label for="r-sales">Sales</label>
+          <input type="radio" name="reason" id="r-sales" value="sales">
+          <label for="r-support">Support</label>
+          <input type="radio" name="reason" id="r-support" value="support">
+        </fieldset>
+
+        <fieldset>
+          <legend>Interests</legend>
+          <label for="c-prospect">vProspect</label>
+          <input type="checkbox" id="c-prospect" value="vprospect">
+          <label for="c-convert">vConvert</label>
+          <input type="checkbox" id="c-convert" value="vconvert">
+          <label for="c-retain">vRetain</label>
+          <input type="checkbox" id="c-retain" value="vretain">
+        </fieldset>
+
+        <p>
+          <label for="sel">How did you hear about us?</label>
+          <select id="sel" name="source">
+            <option>Search Engine</option>
+            <option>Friend / Colleague</option>
+            <option>Advertisement</option>
+            <option>Other</option>
+          </select>
+        </p>
+
+        <p>
+          <input type="submit" value="Send Message">
+        </p>
+      </form>
+    </section>
+
+    <section id="testimonials" class="five columns">
+      <h4>Office</h4>
+      <p>We’ll get back to you within one business day.</p>
+    </section>
+  </main>
+</body>
+</html>
